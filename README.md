@@ -7,7 +7,17 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-hanami--japan--showcase.vercel.app-C9414D?style=for-the-badge)](https://hanami-japan-showcase.vercel.app)
 [![Vibe Coded](https://img.shields.io/badge/Vibe%20Coded-Google%20AI%20Studio%20%2B%20Gemini-4285F4?style=for-the-badge)](https://ai.studio)
 
-**[Important Notice](#important-notice)** · **[Features](#features)** · **[Architecture & Flow](#how-it-works)** · **[Tech Stack](#tech-stack)** · **[Getting Started](#getting-started)** · **[Project Structure](#project-structure)** · **[Known Limitations](#known-limitations)** · **[Data Sources and Credits](#data-sources-and-credits)**
+<br />
+
+<img src="img/01-hero-desktop.png" alt="Hanami Japan Destination Showcase spring hero featuring kanji watermark, drifting sakura petals, and season selector" width="860" />
+
+<br />
+
+<sub>Opening spring viewport (<code>2400×1500</code> Retina HD): seasonal kanji watermark, drifting sakura petals, persistent header with season switcher, and dual editorial CTAs.</sub>
+
+<br /><br />
+
+**[Important Notice](#important-notice)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Architecture & Flow](#how-it-works)** · **[Tech Stack](#tech-stack)** · **[Getting Started](#getting-started)** · **[Project Structure](#project-structure)** · **[Known Limitations](#known-limitations)** · **[Data Sources and Credits](#data-sources-and-credits)**
 </div>
 
 ---
@@ -124,6 +134,24 @@ Headings use the Shippori Mincho serif, which gives the pages a calm Japanese ed
 
 ### A Footer That Is Honest About the Project
 The footer repeats the navigation, shows a studio hours block, the fictional contact details with a button that copies the email address, and a clear disclaimer saying that Hanami is a fictional concept brand made for a portfolio project, with an invitation to open an issue on GitHub if any detail matches a real one.
+
+---
+
+## Screenshots
+
+### Destinations & Interactive Regional Map
+
+| Destinations Grid (16 Places) | Interactive Regional Map (Leaflet) |
+|:---:|:---:|
+| ![Hanami Destinations page showing search bar, theme dropdown, saved toggle, and 16 sanctuary cards](img/02-destinations-grid.png) | ![Interactive Leaflet regional terrain map of Japan with region chips and Selected Sanctuary panel](img/03-destinations-map.png) |
+| Live search, theme dropdown with counts, saved-only filter (`localStorage`), and toggle between grid cards and regional map. | Terrain map of Japan with region fly-to chips (`Kanto`, `Kansai`, `Chubu`, `Chugoku`, `Okinawa`) and live Selected Sanctuary preview. |
+
+### Itinerary Builder & Mobile View
+
+| Drag & Drop Itinerary Builder | Mobile Hero (`390×844`) |
+|:---:|:---:|
+| ![Hanami Plan a Trip drag-and-drop itinerary builder with day containers and attraction drawer](img/04-plan-trip-itinerary.png) | <img src="img/05-mobile-hero.png" alt="Hanami responsive mobile hero layout with compact season toggle and hamburger menu" width="240" /> |
+| Day-by-day schedule editor with attraction drawer, wishlist filter, quick add buttons, copy schedule, and attach-to-form handoff. | Responsive mobile layout keeping the season switcher, primary `Plan a Trip` CTA, and navigation menu cleanly accessible. |
 
 ---
 
