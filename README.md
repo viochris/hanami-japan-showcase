@@ -7,7 +7,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-hanami--japan--showcase.vercel.app-C9414D?style=for-the-badge)](https://hanami-japan-showcase.vercel.app)
 [![Vibe Coded](https://img.shields.io/badge/Vibe%20Coded-Google%20AI%20Studio%20%2B%20Gemini-4285F4?style=for-the-badge)](https://ai.studio)
 
-**[Important Notice](#important-notice)** · **[Features](#features)** · **[Tech Stack](#tech-stack)** · **[Getting Started](#getting-started)** · **[Project Structure](#project-structure)** · **[How It Works](#how-it-works)** · **[Known Limitations](#known-limitations)** · **[Data Sources and Credits](#data-sources-and-credits)**
+**[Important Notice](#important-notice)** · **[Features](#features)** · **[Architecture & Flow](#how-it-works)** · **[Tech Stack](#tech-stack)** · **[Getting Started](#getting-started)** · **[Project Structure](#project-structure)** · **[Known Limitations](#known-limitations)** · **[Data Sources and Credits](#data-sources-and-credits)**
 </div>
 
 ---
@@ -235,6 +235,72 @@ hanami-japan-showcase/
 ---
 
 ## How It Works
+
+### Component, Context & Interactive State Flow
+
+```mermaid
+flowchart TB
+    Season["SeasonContext<br/>spring / summer / autumn / winter<br/>data-season + localStorage"]
+    Wish["WishlistContext<br/>Saved IDs + localStorage"]
+    App["App.tsx<br/>currentPage · navHistory · pendingNav<br/>selectedDestination · cross-page filters"]
+    Wipe["SeasonalPageTransition.tsx<br/>Curtain Wipe & 12 Particles"]
+    Header["Header.tsx + SeasonToggle"]
+    Crumbs["Breadcrumbs.tsx + Back Button"]
+    Footer["Footer.tsx + Disclaimer"]
+    Modal["DestinationModal.tsx<br/>Gallery & DestinationLocationMap"]
+    Home["HomePage.tsx<br/>HomeHero · Ticker · Carousel"]
+    Dest["DestinationsPage.tsx<br/>Grid · Search · RegionalMap (Leaflet)"]
+    Story["OurStoryPage.tsx<br/>Narrative, Principles & Team"]
+    Pkg["PackagesPage.tsx<br/>6 Sample Routes & Filters"]
+    Plan["PlanTripPage.tsx<br/>ItineraryBuilder (DnD) & Form"]
+    Tips["TravelTipsPage.tsx<br/>14 Tips & Emergency Numbers"]
+    Faq["FaqPage.tsx<br/>8 Q&As · Search & Accordion"]
+
+    Season --> Wish --> App
+    App --> Wipe
+    App --> Header
+    App --> Crumbs
+    App --> Footer
+    App --> Modal
+    App --> Home
+    App --> Dest
+    App --> Story
+    App --> Pkg
+    App --> Plan
+    App --> Tips
+    App --> Faq
+
+    Home -->|"onSelectDestination"| App
+    Dest -->|"onSelectDestination"| App
+    Pkg -->|"onSelectDestinationByName"| App
+    Modal -->|"onPlanTripHere"| App
+    Header -->|"onNavigate"| App
+    Crumbs -->|"onGoBack / onNavigate"| App
+    Footer -->|"onNavigate"| App
+```
+
+### Seasonal Theme & Page Wipe Transition Lifecycle
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Season as SeasonContext
+    participant App as App.tsx
+    participant Wipe as SeasonalPageTransition
+    participant DOM as Document / CSS
+
+    User->>Season: Select season (spring/summer/autumn/winter)
+    Season->>DOM: Set documentElement data-season & save localStorage
+    DOM-->>User: CSS variables update palette, hero, kanji & particles
+    User->>App: Navigate to a different page
+    App->>Wipe: isTransitioning = true (pendingNav stored)
+    Wipe->>Wipe: 0ms → phase: entering (wipeSlideIn 0.35s)
+    Note over Wipe,DOM: prefers-reduced-motion hides curtain animation
+    Wipe-->>App: 320ms → phase: covered → onCovered()
+    App->>App: Swap currentPage, push navHistory & scroll top
+    Wipe->>Wipe: 400ms → phase: leaving (wipeSlideOut 0.38s)
+    Wipe-->>App: 760ms → phase: idle → onComplete()
+```
 
 ### Navigation and Page Transitions
 `App.tsx` keeps the current page in a single piece of state and renders the header, breadcrumb bar, footer, and whichever of the seven pages is active. It also keeps a small history list so the Back button in the breadcrumb bar knows where to return. When you change pages, the app starts a short wipe built from season specific particles. It switches the page at the moment the screen is fully covered, then lets the wipe finish, and every change of page scrolls back to the top. Extra information can travel with a navigation, for example a destination name for the trip form, a package title, or a category for the destination filter, which is how the buttons around the site pre fill the pages they open.
